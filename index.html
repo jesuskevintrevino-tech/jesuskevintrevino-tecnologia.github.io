@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Álbum de Recuerdos </title>
+
+  <!-- Tipografías: Playfair Display (elegante) + Great Vibes (decorativo para el corazón final) -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- Global ---------- */
+    :root{
+      --bg:#0b1522;
+      --accent:black;
+      --accent-2: red;
+    }
+    html,body{ height:100%; }
+    body {
+      font-family: 'Great Vibes', cursive;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      margin: 0;
+        overflow-x: hidden; /* mantiene el ancho fijo */
+        overflow-y: auto;   /* permite bajar hacia abajo */
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    h1 {
+      color: var(--accent-2);
+      font-size: 36px;
+      margin: 18px 0 12px 0;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.12);
+      z-index: 2;
+      user-select: none;
+    }
+
+    /* ---------- Corazones de fondo (no interfieren con clicks) ---------- */
+    .corazones{
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none; /* no bloquea clicks */
+      overflow: hidden;
+    }
+    .corazon {
+      position: absolute;
+      font-size: 16px;
+      color: rgba(123,30,60,0.85);
+      transform-origin: center;
+      opacity: 0;
+      will-change: transform, opacity;
+      animation-name: flotar;
+      animation-timing-function: linear;
+      animation-iteration-count: 1;
+    }
+    @keyframes flotar {
+      0%   { transform: translateY(110vh) scale(0.6) rotate(15deg); opacity: 0; }
+      10%  { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.05) rotate(-10deg); opacity: 0; }
+    }
+
+    /* ---------- Album / páginas ---------- */
+    .album {
+    width: 80vw;             /* 90% del ancho de la pantalla */
+    max-width: 480px;        /* nunca más ancho que 500px */
+    aspect-ratio: 10 / 7;    /* mantiene proporción similar a 500x350 */
+    perspective: 1500px;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 12px;
+    margin-left: 480px; 
+    
+    }
+
+    .pagina {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: left center;
+      transition: transform 0.9s ease;
+      transform-style: preserve-3d;
+      box-shadow: 0 5px 18px rgba(225, 224, 228, 0.2);
+      border-radius: 10px;
+      background: white;
+    }
+    .cara {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 18px;
+      box-sizing: border-box;
+    }
+
+    .frente { background: white; }
+    .frente img{
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      cursor: pointer;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* ---------- Texto trasero (editable) ---------- */
+    .atras {
+      background: rgb(115, 2, 27);
+      color: turquoise;
+      font-size: 14px;
+      line-height: 1.45;
+      transform: rotateY(180deg);
+      font-family: 'Playfair Display', serif;
+      padding: 20px;
+      text-align: left;
+      overflow-y: auto;
+    }
+
+    .atras .mensaje-atras:empty::before {
+    content: "\A◦❧◦°˚°◦.¸¸◦°´❤*•.¸♥ 𝓝𝓞 𝓔𝓢 𝓜𝓤𝓒𝓗𝓞 ♥¸.•*❤´°◦¸¸.◦°˚°◦☙◦´\A \A \A Este es mi regalo para ti\Ano es uno caro pero es uno hecho con amor\A \a \a \aQuiero que cada vez que cambies de pagina bajes poco a poco para que juntos revivamos eso momentos y mejor si le das play\a y hay un peuqeño secreto para que disfrutes tu regalo.\A \a \a \a \A \A \A꧁𓊈𒆜🆁🅴🅲🆄🅴🆁🅳🅾 1𒆜𓊉꧂:\A \a Este dia la verdad me parece de los mas conmemorativos \A por que a pesar de no estar caminando juntos como tal fueron las primera flores que te compre el primer lugar en el que pudimos estar juntos sin miedo\A a pesar de la gente tu estabas contenta y yo tambien \A la gente gritando, riendo, tu y yo solo estando juntos \A tu amiga nos saco esas fotos pero las uso por que enserio se nota \A la felicidad que se desprende de nosotros.\A \a \a \a \A \A \A꧁𓊈𒆜🆁🅴🅲🆄🅴🆁🅳🅾 2𒆜𓊉꧂:\a \a Esta es de las mas hermosas para mi\a la primera foto juntos como tal recuerdo que tomaste mi telefono y misma sacaste la foto despues de bailar nuestro primer baile juntos\a estar juntos tu hermosa y roja\a ese vestido tan bello pero que no se compara a esos hermosos ojos\a yo la verdad me sentia extraño por mi apariencia pero tu hermosa que me cegabas de todo.\a \a \a \A \A \A \a ꧁𓊈𒆜🆁🅴🅲🆄🅴🆁🅳🅾 3𒆜𓊉꧂:\A \a Este es el recuerdo mas actual pero no menos especial\a tu y yo volviendo a casa despues de clases cansados\a aveces con sueño pero disfrutando la compañia\a a pesar de que no seamos la pareja perfecta\a no se puede decir que no nos amamos cuando simplemente disfrutamos y charlamos juntos\a como si fuera el primer dia en un momento como lo es cuando volvemos a casa\a y ojala un dia volvamos a la misma casa.\a \a \a \A \A \A \a ꧁𓊈𒆜🆁🅴🅲🆄🅴🆁🅳🅾 4𒆜𓊉꧂:\a \a Lo que puedo decir de este momento recuerdo lo mucho que busque el regalo perfecto para ti para que lo disfrutaras\a se que no son perfectos pero yo queria que hicera juego con algo que seguro sabes que es\a pero ahora lo importante es que recuerdes el nombre que esta ahi\a ya que es un apodo que lo dije por juego\a pero ahora significa mucho para mi\a por la persona la cual me lleno de alegira ver su felicidad al resibirlo.\a \a \a \A \A \A \a ꧁𓊈𒆜🆁🅴🅲🆄🅴🆁🅳🅾 5𒆜𓊉꧂:\A \a Esta para mi es una hermosa foto por que la verdad me encanta el angulo la pose\apor que es algo que me agrada vete ta ti ami lado sosteniendo un ramo de flores \a cuando veo esta foto me encantaria verte a ti con un vestido blanco\a y yo con un traje elgante por que espero que al gundia eso pase\a y poner esa foto alado de una similar pero ambos mas viejos.\a \a \a \A \A \A \a ꧁𓊈𒆜🆁🅴🅲🆄🅴🆁🅳🅾 6𒆜𓊉꧂:\A \a Este es justamente el regalo que queria combinara con tus aretes\a al igual como yo te di un pelcuhe\a tu me diste un perrito,un pinguino y luego otro mas pequeño\a y todos esos hermosos detalles como tus cartas tu esfuerzo tus piropos poemas TU LLAVERO\a lo guardo bajo llave por que son detalles que\a siempre aprecio de recibir.\a \a \a \A \A \A \a ꧁𓊈𒆜🆁🅴🅲🆄🅴🆁🅳🅾 7𒆜𓊉꧂:\A \a Seguro estas pensando (ya no tien mas fotos) pero es que tambien las aporvecho ya que las use\a para nuestra pagina web y ahora te muestro este libro\a los abrazos besos cada muestra de afecto \a los piesmojados en ese momento pensando en que hablarian de ti talvez\a como pensabas que le diarian a tu madre de que te vieron con un chico\a pero no me arrepiento de ir ya que me gusto pasar tiempo de calidad contigo. \a \a \A \A \A \a ꧁𓊈𒆜🆁🅴🅲🆄🅴🆁🅳🅾 8𒆜𓊉꧂:\A \a Tambien otra de mis favoritas ya que si puedes notar\a ese joven tiene un cara perdida pero sus ojos felices de tener a una hermosa chica sosteniendolo\a por que creeme esta feliz muy feliz ya que no sabe que mas podria sntir de estar con alguien tan buena \a por que ella es muchas cosas que el necesita para ser mejor persona\a y por eso esta feliz por que un simple abrazo le a deja una cara de toto a un chico.\a \a \a \A \A \A \a ꧁𓊈𒆜🆁🅴🅲🆄🅴🆁🅳🅾 9𒆜𓊉꧂:\A \a Este es nuestro recuerdo mas polemico de todos ya que pudo ser el fin de todo\a no puedo decir que estuvo bien\a pero no seria la primer cosa incorrecta que hacemos\a y la verdad me llego a dar risa por que enserio aguantamos muchas cosas no escpamos\a nos infiltramos corrimos y apesar de todo lo hicimos juntos y podremos aguantar mas cosas juntos\a ese buen parque no deberia ser algo malo si no algo de risa. \a \a \a \A \A \A \a ꧁𓊈𒆜🆁🅴🅲🆄🅴🆁🅳🅾 10𒆜𓊉꧂\a \a Solo quiero que recuerdes lo enamorado que estoy estuve y estare por ti por la persona que eres por que enserio me llenas de felicidad.\A \a \a \a \a \a \A \a \a \a \a \a \a❤\a Espero que despues de recorrer estos recuerdo te halla gustado almenos un poco ver y sentir esos momento que pasmos juntos \aya que este regalo se hizo para ser un nido de recuerdos de heridas vistudes y tiempo que se compartio\a y solo espero que algun dia este libro tenga mas de 1000 paginas por que aun nos queda mucho por vivir juntos. ";
+    color: silver;
+    font-style: italic;
+    white-space: pre-wrap;
+    }
+
+    /* —— AÑADIDO para permitir saltos de línea y centrar texto (solo esto) —— */
+    .mensaje-atras {
+      white-space: pre-wrap;
+      text-align: center;
+      overflow-y: auto;
+      height: 100%;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      }
+
+    /* ---------- Portada / contraportada ---------- */
+    .portada {
+      background: linear-gradient(135deg, var(--accent));
+      color: white;
+      font-size: 28px;
+      font-family: 'Great Vibes', cursive;
+    }
+    .contraportada {
+      background: linear-gradient(135deg, var(--accent));
+      color: white;
+      font-size: 20px;
+      font-family: 'Great Vibes', cursive;
+    }
+
+    /* ---------- Controles y audio ---------- */
+    .controles {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+      z-index: 2;
+    }
+    button {
+      background: var(--accent-2);
+      border: none;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: 'Playfair Display', serif;
+    }
+    button:hover { background: var(--accent); }
+
+    .musica { text-align:center; margin-top:10px; z-index:2; }
+
+    audio { outline: none; }
+
+    /* ---------- Mensaje final (overlay con corazón de palabras) ---------- */
+    .mensaje-final {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(11,21,34,0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: red;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.6s ease;
+      z-index: 1000;
+    }
+    .mensaje-final.activo {
+      opacity: 1;
+      visibility: visible;
+    }
+    .mensaje-final .container {
+      width: 520px;
+      height: 520px;
+      position: relative;
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      color: red;
+    }
+    .mensaje-final p{
+      margin:0;
+      color: red;
+      text-shadow: 0 0 8px #f20044;
+      box-shadow: -10px 15px 100px #f20044;
+      animation: latir 0.6s linear infinite;
+    }
+    @keyframes latir { 0%{transform:scale(1.2);} 50%{transform:scale(1.28);} 100%{transform:scale(1.2);} }
+
+    /* Posicionamiento de las palabras del corazón (mantengo tus clases y posiciones) */
+    .amor{ position:absolute; right:240px; bottom:100px; font-size:28px; }
+    .primera{position:absolute; right:250px; bottom:0;}
+    .segunda{position:absolute; right:235px; bottom:15px;}
+    .tercera{position:absolute; right:215px; bottom:25px;}
+    .cuarta{position:absolute; right:205px; bottom:35px;}
+    .quinta{position:absolute; right:190px; bottom:45px;}
+    .sexta{position:absolute; right:175px; bottom:60px;}
+    .septima{position:absolute; right:160px; bottom:75px;}
+    .octava{position:absolute; right:145px; bottom:90px;}
+    .novena{position:absolute; right:140px; bottom:105px;}
+    .decima{position:absolute; right:125px; bottom:120px;}
+    .decima1{position:absolute; right:110px; bottom:135px;}
+    .decima2{position:absolute; right:100px; bottom:150px;}
+    .decima3{position:absolute; right:100px; bottom:165px;}
+    .decima5{position:absolute; right:100px; bottom:180px;}
+    .decima6{position:absolute; right:105px; bottom:195px;}
+    .decima7{position:absolute; right:110px; bottom:210px;}
+    .decima8{position:absolute; right:120px; bottom:225px;}
+    .decima9{position:absolute; right:130px; bottom:240px;}
+    .vigesima{position:absolute; right:140px; bottom:255px;}
+    .vigesima1{position:absolute; right:175px; bottom:270px;}
+    .vigesima2{position:absolute; right:205px; bottom:255px;}
+    .vigesima3{position:absolute; right:220px; bottom:240px;}
+    .vigesima4{position:absolute; right:230px; bottom:225px;}
+    .vigesima5{position:absolute; right:240px; bottom:210px;}
+    .vigesima6{position:absolute; right:250px; bottom:190px;}
+
+    .primera-{position:absolute; left:190px; bottom:15px;}
+    .segunda-{position:absolute; right:285px; bottom:30px;}
+    .tercera-{position:absolute; right:305px; bottom:40px;}
+    .cuarta-{position:absolute; right:315px; bottom:55px;}
+    .quinta-{position:absolute; right:345px; bottom:70px;}
+    .sexta-{position:absolute; right:355px; bottom:85px;}
+    .septima-{position:absolute; right:360px; bottom:100px;}
+    .octava-{position:absolute; right:375px; bottom:115px;}
+    .novena-{position:absolute; right:388px; bottom:128px;}
+    .decima-{position:absolute; right:395px; bottom:140px;}
+    .decima-1{position:absolute; right:405px; bottom:155px;}
+    .decima-4{position:absolute; right:420px; bottom:170px;}
+    .decima-5{position:absolute; right:430px; bottom:190px;}
+    .decima-6{position:absolute; right:435px; bottom:205px;}
+    .decima-7{position:absolute; right:415px; bottom:220px;}
+    .decima-8{position:absolute; right:413px; bottom:235px;}
+    .decima-9{position:absolute; right:405px; bottom:248px;}
+    .vigesima-{position:absolute; right:390px; bottom:265px;}
+    .vigesima-1{position:absolute; right:370px; bottom:279px;}
+    .vigesima-2{position:absolute; right:340px; bottom:265px;}
+    .vigesima-3{position:absolute; right:320px; bottom:250px;}
+    .vigesima-4{position:absolute; right:310px; bottom:235px;}
+    .vigesima-5{position:absolute; right:300px; bottom:215px;}
+    .vigesima-6{position:absolute; right:285px; bottom:200px;}
+    .vigesima-7{position:absolute; right:285px; bottom:190px;}
+
+    /* pequeños ajustes responsivos */
+    @media (max-width:560px){
+      .album{ transform: scale(0.85); }
+      .mensaje-final .container{ transform: scale(0.85); }
+      h1{ font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Corazones de fondo -->
+  <div class="corazones" id="corazones"></div>
+
+  <h1>Álbum de Recuerdos</h1>
+
+  <!-- Álbum -->
+  <div class="album" id="album"></div>
+
+  <!-- Controles -->
+  <div class="controles">
+    <button onclick="anteriorPagina()">⬅️</button>
+    <button onclick="siguientePagina()">➡️</button>
+  </div>
+
+  <!-- Reproductor centrado -->
+  <div class="musica">
+    <audio controls autoplay loop>
+      <source src="Video de WhatsApp 2025-09-26 a las 21.23.56_8c03a523.mp4" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <!-- Mensaje final: corazón de palabras -->
+  <div class="mensaje-final" id="mensajeFinal" aria-hidden="true">
+    <div class="container" role="dialog" aria-label="Corazón final">
+      <p class="amor">Andrea</p>
+      <p class="primera">Amor</p>
+      <p class="segunda">Amo</p>
+      <p class="tercera">Andrea</p>
+      <p class="cuarta">Andrea</p>
+      <p class="quinta">Andrea</p>
+      <p class="sexta">Mi esposa</p>
+      <p class="septima">Andrea</p>
+      <p class="octava">Andrea</p>
+      <p class="novena">amor</p>
+      <p class="decima">eterno</p>
+      <p class="decima1">Saavedra</p>
+      <p class="decima2">Geraldine</p>
+      <p class="decima3">Andrea</p>
+      <p class="decima5">amo</p>
+      <p class="decima6">Te</p>
+      <p class="decima7">deseo</p>
+      <p class="decima8">Feliz</p>
+      <p class="decima9">Feliz</p>
+      <p class="vigesima">Feliz</p>
+      <p class="vigesima1">Amor</p>
+      <p class="vigesima2">vida</p>
+      <p class="vigesima3">Feliz</p>
+      <p class="vigesima4">Feliz</p>
+      <p class="vigesima5">Feliz</p>
+      <p class="vigesima6">Feliz</p>
+
+      <p class="primera-">Bambi</p>
+      <p class="segunda-">Saavedra</p>
+      <p class="tercera-">Geraldine</p>
+      <p class="cuarta-">Geraldine</p>
+      <p class="quinta-">Geraldine</p>
+      <p class="sexta-">Geraldine</p>
+      <p class="septima-">amor</p>
+      <p class="octava-">Andrea</p>
+      <p class="novena-">Andrea</p>
+      <p class="decima-">Andrea</p>
+      <p class="decima-1">Andrea</p>
+      <p class="decima-4">te</p>
+      <p class="decima-5">amo</p>
+      <p class="decima-6">te</p>
+      <p class="decima-7">deseo</p>
+      <p class="decima-8">me</p>
+      <p class="decima-9">haces</p>
+      <p class="vigesima-">Feliz</p>
+      <p class="vigesima-1">soy</p>
+      <p class="vigesima-2">tuyo</p>
+      <p class="vigesima-3">Feliz</p>
+      <p class="vigesima-4">Feliz</p>
+      <p class="vigesima-5">amo</p>
+      <p class="vigesima-6">Feliz</p>
+      <p class="vigesima-7">se</p>
+    </div>
+  </div>
+
+  <script>
+    /* ---------- Util: crear corazones animados dentro de .corazones ---------- */
+    (function runCorazones(){
+      const cont = document.getElementById('corazones');
+      function nueva(){
+        const s = document.createElement('div');
+        s.className = 'corazon';
+        s.textContent = '❤';
+        const size = 12 + Math.random()*18;
+        s.style.fontSize = size + 'px';
+        s.style.left = (5 + Math.random()*90) + 'vw';
+        s.style.animationDuration = (5 + Math.random()*6) + 's';
+        s.style.opacity = (0.6 + Math.random()*0.4);
+        cont.appendChild(s);
+        setTimeout(()=> s.remove(), (parseFloat(s.style.animationDuration)*1000) + 500);
+      }
+      for(let i=0;i<6;i++){ setTimeout(nueva, i*300); }
+      setInterval(nueva, 700);
+    })();
+
+    /* ---------- Datos de páginas (puedes editar los mensajes aquí) ---------- */
+    const paginas = [
+      { tipo:"portada", texto:"07/10/2022", imagen:"Imagen de WhatsApp 2025-10-04 a las 11.45.49_a608cd7a.jpg" },
+      { tipo:"pagina", imagen:"Imagen de WhatsApp 2025-09-27 a las 12.37.20_e1d68120.jpg", mensaje:" 🅿🅾🅴🅼🅰 🆂🅴🅲🆁🅴🆃🅾 🅽°1\n(ＤＥＳＤＥ ＬＯＳ １７)\nDesde los 17 mi alma encontró\nun eco suave en tu voz de sol,\nentre libros, clases y miradas tímidas,\ncomenzó la historia más hermosa de mi vida." },
+      { tipo:"pagina", imagen:"Imagen de WhatsApp 2025-09-27 a las 12.37.19_be787c93.jpg", mensaje:"🅿🅾🅴🅼🅰 🆂🅴🅲🆁🅴🆃🅾 🅽°2\n(ＴＲＥＳ ＡÑＯＳ ＤＥ ＮＯＳＯＴＲＯＳ)\nTres años, amor, ¿cómo volaron?\nEntre risas, lágrimas, canciones que cantamos,\nentre tus sueños de sonrisas sanadas,\ny los míos de tierras negras y lejanas." },
+      { tipo:"pagina", imagen:"Imagen de WhatsApp 2025-09-27 a las 12.37.21_2cea4c0b.jpg", mensaje:"🅿🅾🅴🅼🅰 🆂🅴🅲🆁🅴🆃🅾 🅽°3\n(ＡＣＯＲＤＥＳ Ｙ ＶＯＣＥＳ)\nYo toco el piano y tú le cantas a la luna,\nmi música baila con tu voz oportuna\ny entre teclas y notas se esconde el secreto:\nte amo más cada vez que respiro, sin pretexto."},
+      { tipo:"pagina", imagen:"Imagen de WhatsApp 2025-10-07 a las 15.28.29_984f0dbc.jpg", mensaje:"🅿🅾🅴🅼🅰 🆂🅴🅲🆁🅴🆃🅾 🅽°4\n(ＤＥ ＴＵ ＭＡＮＯ)\nDe tu mano, el mundo se calma,\nmi futuro se pinta en calma.\nAndrea, contigo no temo al dolor,\nporque tú eres medicina, ternura y amor." },
+      { tipo:"pagina", imagen:"Imagen de WhatsApp 2025-09-27 a las 12.37.19_e047c06c.jpg", mensaje:"🅿🅾🅴🅼🅰 🆂🅴🅲🆁🅴🆃🅾 🅽°5\n(１０００／ＭＩＬ ＶＩＤＡＳ)\nEn tres años vivimos mil vidas,\nnos encontramos entre dudas y heridas,\npero aquí estamos, más fuertes que ayer,\nporque el amor real siempre sabe volver." },
+      { tipo:"pagina", imagen:"Imagen de WhatsApp 2025-09-27 a las 12.37.21_53f36d2d.jpg", mensaje:"🅿🅾🅴🅼🅰 🆂🅴🅲🆁🅴🆃🅾 🅽°7\n(ＧＥＲＡＬＤＩＮＥ)\nTu nombre, dulce como canción,\nlate en mi pecho como bendición.\nDesde los 17, supe al verte venir,\nque amar sería, sin duda, sentir… ¡Geraldine!" },
+      { tipo:"pagina", imagen:"Imagen de WhatsApp 2025-09-27 a las 12.37.20_d0130205.jpg", mensaje:"🅿🅾🅴🅼🅰 🆂🅴🅲🆁🅴🆃🅾 🅽°8\n(ＥＲＥＳ)\nEres la luz que mi sombra aprendió a amar,\nla voz que calma mi tempestad,\nla melodía que no quiero dejar de escuchar,\nmi Andrea, mi todo, mi paz." },
+      { tipo:"pagina", imagen:"Imagen de WhatsApp 2025-09-27 a las 12.37.19_9d1ac543.jpg", mensaje:"🅿🅾🅴🅼🅰 🆂🅴🅲🆁🅴🆃🅾 🅽°9\n(ＳＩＭＥＰＲＥ ＴÚ)\nSiempre tú, aunque pasen los años,\naunque los mapas cambien, aunque el tiempo vuele.\nSiempre tú, en cada verso, en cada día.\nSiempre tú, Andrea… mi alegría." },
+      { tipo:"pagina", imagen:"Imagen de WhatsApp 2025-09-27 a las 12.37.21_f09ac0d3.jpg", mensaje:"🅿🅾🅴🅼🅰 🆂🅴🅲🆁🅴🆃🅾 🅽°10\n(ＡＮＤＲＥＡ／ＢＡＭＢＩ)\nAndrea, nombre que sabe a poema,\na risa suave y a caricia que quema.\nTienes en tu alma un jardín infinito,\ny en tus ojos, un universo bendito." },
+      { tipo:"pagina", imagen:"Imagen de WhatsApp 2025-10-07 a las 15.33.00_640a64f2.jpg", mensaje:"Casi le atinas al ultimo secreto" },
+      { tipo:"pagina", imagen:"Imagen de WhatsApp 2025-09-27 a las 12.37.20_86b133fd.jpg", mensaje:"🆂🅴🅲🆁🅴🆃🅾 🅵🅸🅽🅰🅻\nＴＥ ＡＭＯ ＣＯＮ ＣＡＤＡ ＰＡＲＴＥ ＤＥ ＭＩ ＳＥＲ \nＹ  ＤＡＲＩＡ  ＭＩ ＶＩＤＡ  ＰＯＲ  ＴＩ \nＰＯＲ ＶＥＲＴＥ ＦＥＬＩＺ" },
+      { tipo:"contraportada", texto:"Estoy para ti, mi corazon late por ti por lo mucho que te ama.", imagen:"Imagen de WhatsApp 2025-10-04 a las 14.57.39_51f0fb20.jpg" }
+    ];
+
+    const album = document.getElementById("album");
+    let paginaActual = 0;
+    let paginasHTML = [];
+
+    function escapeHtml(str){
+      if(!str && str !== '') return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function crearAlbum() {
+      paginas.forEach((p,i)=>{
+        const pagina = document.createElement('div');
+        pagina.classList.add("pagina");
+        pagina.style.zIndex = paginas.length - i;
+
+        const frente = document.createElement('div');
+        frente.classList.add("cara","frente");
+
+        const atras = document.createElement('div');
+        atras.classList.add("cara","atras");
+
+        if(p.tipo === "portada"){
+          frente.classList.add("portada");
+          frente.innerHTML = `<h2 style="margin:0 0 12px 0;">${escapeHtml(p.texto)}</h2>
+                              <img src="${escapeHtml(p.imagen)}" alt="Portada">`;
+          atras.innerHTML = `<p class="mensaje-atras" contenteditable="true"></p>`;
+        } else if(p.tipo === "contraportada"){
+          frente.classList.add("contraportada");
+          frente.innerHTML = `<h3 style="margin:0 0 12px 0;">${escapeHtml(p.texto)}</h3>
+                              <img src="${escapeHtml(p.imagen)}" alt="Contraportada">`;
+          atras.innerHTML = `<p class="mensaje-atras" contenteditable="true"></p>`;
+        } else {
+          frente.innerHTML = `<img src="${escapeHtml(p.imagen)}" alt="Foto ${i}">`;
+          atras.innerHTML = `<p class="mensaje-atras" contenteditable="true">${escapeHtml(p.mensaje)}</p>`;
+          frente.addEventListener("click", ()=>{
+            if(pagina.style.transform === "rotateY(-180deg)"){
+              pagina.style.transform = "rotateY(0deg)";
+            } else {
+              pagina.style.transform = "rotateY(-180deg)";
+            }
+          });
+        }
+
+        pagina.appendChild(frente);
+        pagina.appendChild(atras);
+        album.appendChild(pagina);
+        paginasHTML.push(pagina);
+      });
+    }
+
+    function siguientePagina(){
+      if(paginaActual < paginasHTML.length){
+        paginasHTML[paginaActual].style.transform = "rotateY(-180deg)";
+        paginaActual++;
+        if(paginaActual === paginasHTML.length){
+          document.getElementById("mensajeFinal").classList.add("activo");
+        }
+      }
+    }
+    function anteriorPagina(){
+      if(paginaActual > 0){
+        paginaActual--;
+        paginasHTML[paginaActual].style.transform = "rotateY(0deg)";
+        if(paginaActual < paginasHTML.length){
+          document.getElementById("mensajeFinal").classList.remove("activo");
+        }
+      }
+    }
+
+    crearAlbum();
+  </script>
+</body>
+</html>
